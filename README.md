@@ -96,17 +96,17 @@ El siguiente diagrama ilustra el recorrido de una petición desde el cliente has
 
 ```mermaid
 graph TD
-    A[Cliente (Frontend JS)] -->|Fetch API (JSON)| B(Route /api/pacientes)
-    B -->|Middleware| C{Sanctum Auth}
-    C -->|Token Inválido| D[401 Unauthorized]
-    C -->|Token Válido| E[PatientController]
-    E -->|Validación| F{Request Valido?}
-    F -->|No| G[422 Unprocessable Entity]
-    F -->|Si| H[Repositorio / Eloquent]
-    H -->|Query/Command| I[(MySQL Database)]
-    I -->|Result| H
-    H -->|Model/Collection| E
-    E -->|JSON Response| A
+    A["Cliente (Frontend JS)"] -->|"Fetch API (JSON)"| B("Route /api/pacientes")
+    B -->|"Middleware"| C{"Sanctum Auth"}
+    C -->|"Token Inválido"| D["401 Unauthorized"]
+    C -->|"Token Válido"| E["PatientController"]
+    E -->|"Validación"| F{"¿Request Valido?"}
+    F -->|"No"| G["422 Unprocessable Entity"]
+    F -->|"Si"| H["Repositorio / Eloquent"]
+    H -->|"Query/Command"| I[("MySQL Database")]
+    I -->|"Result"| H
+    H -->|"Model/Collection"| E
+    E -->|"JSON Response"| A
 ```
 
 ---
